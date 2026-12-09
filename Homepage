@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Homepage</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0d1117;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: #161b22;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        nav a:hover {
+            color: #58a6ff;
+        }
+
+        .search {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: white;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #8b949e;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            background-color: #238636;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #2ea043;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #161b22;
+            padding: 25px;
+            border-radius: 10px;
+            width: 220px;
+            border: 1px solid #30363d;
+        }
+
+        .card h2 {
+            color: #58a6ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8b949e;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">● GitHub</div>
+
+    <nav>
+        <a href="#">Product</a>
+        <a href="#">Solutions</a>
+        <a href="#">Resources</a>
+        <a href="#">Pricing</a>
+    </nav>
+
+    <input class="search" type="text"
+           placeholder="Search GitHub">
+</header>
+
+<section class="hero">
+    <h1>Where the world builds software</h1>
+
+    <p>
+        Build, collaborate and share your
+        projects with developers around the world.
+    </p>
+
+    <a href="https://github.com/signup"
+       class="btn">Sign Up for GitHub</a>
+</section>
+
+<section class="features">
+
+    <div class="card">
+        <h2>Repositories</h2>
+        <p>Store and manage your project code.</p>
+    </div>
+
+    <div class="card">
+        <h2>Collaboration</h2>
+        <p>Work together with developers.</p>
+    </div>
+
+    <div class="card">
+        <h2>Open Source</h2>
+        <p>Explore and contribute to projects.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 GitHub Homepage Design</p>
+</footer>
+
+</body>
+</html>

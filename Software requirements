@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Software Requirements System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        li {
+            background: #e2e8f0;
+            padding: 10px;
+            margin: 10px;
+            text-align: left;
+        }
+
+        .delete {
+            background: red;
+            float: right;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Software Requirements</h1>
+    <p>Manage your project requirements easily.</p>
+
+    <input type="text" id="title"
+           placeholder="Enter requirement title">
+
+    <textarea id="description"
+              placeholder="Enter requirement description"></textarea>
+
+    <button onclick="addRequirement()">Add Requirement</button>
+
+    <h2>Requirement List</h2>
+    <ul id="requirementList"></ul>
+</div>
+
+<script>
+    let requirements =
+        JSON.parse(localStorage.getItem("requirements")) || [];
+
+    function displayRequirements() {
+        let list = document.getElementById("requirementList");
+        list.innerHTML = "";
+
+        requirements.forEach((item, index) => {
+            let li = document.createElement("li");
+
+            let heading = document.createElement("b");
+            heading.textContent = item.title;
+
+            let description = document.createElement("p");
+            description.textContent = item.description;
+
+            let button = document.createElement("button");
+            button.textContent = "Delete";
+            button.className = "delete";
+            button.onclick = () => deleteRequirement(index);
+
+            li.append(heading, description, button);
+            list.appendChild(li);
+        });
+    }
+
+    function addRequirement() {
+        let title = document.getElementById("title").value;
+        let description =
+            document.getElementById("description").value;
+
+        if (title.trim() === "" || description.trim() === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        requirements.push({title, description});
+
+        localStorage.setItem(
+            "requirements",
+            JSON.stringify(requirements)
+        );
+
+        document.getElementById("title").value = "";
+        document.getElementById("description").value = "";
+
+        displayRequirements();
+    }
+
+    function deleteRequirement(index) {
+        requirements.splice(index, 1);
+
+        localStorage.setItem(
+            "requirements",
+            JSON.stringify(requirements)
+        );
+
+        displayRequirements();
+    }
+
+    displayRequirements();
+</script>
+
+</body>
+</html>
+
+HTML
